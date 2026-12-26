@@ -13,3 +13,5 @@ src/site/_includes/plugins/
 .cache
 _site/
 **/.DS_Store
+# Local site settings (see .env.example)
+.env
