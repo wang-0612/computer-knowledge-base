@@ -1,244 +1,50 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/digital-garden-dark.svg">
-    <img src="img/digital-garden.svg" alt="Digital Garden logo" width="128" height="128">
-  </picture>
-</p>
+# 计算机相关技术知识库
 
-# Digital Obsidian Garden
-This is the template to be used together with the [Digital Garden Obsidian Plugin](https://github.com/oleeskild/Obsidian-Digital-Garden).
-See the README in the plugin repo for information on how to set it up.
+个人计算机基础知识库，整理自培训课件并结合考核要点补充，涵盖 **Linux**、**Windows**、**数据库 / MySQL**、**Web 安全**、**计算机网络基础** 五大方向，适合入门学习与日常速查。
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/oleeskild/digitalgarden)
+本站由 [Obsidian](https://obsidian.md/) 笔记通过 [Digital Garden 插件](https://github.com/oleeskild/Obsidian-Digital-Garden) 发布，静态站点由 [Eleventy](https://www.11ty.dev/) 构建。
 
----
-## Docs
-Docs are available at [docs.forestry.md](https://docs.forestry.md/)
+## 内容结构
 
----
-## Plugins
+笔记位于 `src/site/notes/计算机相关技术知识库/`，按方向编号分目录：
 
-The garden is extensible through plugins: directories under `src/plugins/`
-that add markup to layout slots, site-wide styles and scripts, and
-build-time Eleventy/markdown-it hooks. Core features like search
-(`dg-search`), link previews (`dg-link-preview`), timestamps
-(`dg-timestamps`), and math (`dg-math`) are themselves plugins built on
-this API — `dg-link-preview` is the smallest one to read first.
+| 目录 | 内容 |
+| --- | --- |
+| `01-Linux` | Linux 入门、基础命令、用户与权限、文件系统、vim、进程与服务 |
+| `02-Windows` | Windows 概述、基础命令、findstr、进程管理 |
+| `03-数据库` | 数据库基础概念、MySQL 入门与增删改查、SQL 注入常用命令 |
+| `04-速查表` | Linux / Windows 命令、SQL、Burp Suite、信息收集、搜索语法等速查 |
+| `05-Web安全` | 信息收集、Burp Suite、XSS、文件上传、暴力破解、Webshell 等 |
+| `06-网络` | OSI 七层模型与 TCP/IP、HTTP 请求方法等网络基础 |
+| `99-参考资料` | 原始课件索引，可对照原文 |
 
-- Docs (installing plugins, writing your own): [docs.forestry.md](https://docs.forestry.md/)
-- Reference code: the first-party plugins under [`src/plugins/`](src/plugins/)
-- Building plugins with an AI agent: this repo ships a
-  [`garden-plugin-author` skill](skills/garden-plugin-author/SKILL.md) in
-  the open [Agent Skills](https://skills.sh) format, teaching agents how
-  to create, test, and publish garden plugins. Install it into any
-  harness (Claude Code, Cursor, Codex, …) with:
+入口笔记是 `首页.md`，维护方式见同目录下的 `维护指南.md`。
 
-  ```sh
-  npx skills add oleeskild/digitalgarden
-  ```
+## 如何新增或修改笔记
 
-To try a third-party plugin manually, drop its directory into
-`src/plugins/` — a valid `garden-plugin.json` is all it takes. Disable any
-plugin via `src/plugins/plugins.json` (`{"plugins": {"dg-search": {"enabled": false}}}`).
-Only install plugins from authors you trust: plugin code runs in your site
-build and in your visitors' browsers.
+1. 在 Obsidian 中编辑笔记，给需要发布的笔记加上 `dg-publish: true`（Digital Garden 插件会自动处理 frontmatter）。
+2. 通过 Digital Garden 插件的发布功能将笔记同步到本仓库。
+3. 推送后由托管平台（Vercel / Netlify）自动构建部署。
 
----
-## CSS Variables
+> 注意：`src/site/notes/` 下的内容由插件同步生成，尽量不要直接在仓库里手改，以免下次同步时被覆盖。
 
-The digital garden is fully customizable through CSS variables. Override these in `src/site/styles/custom-style.scss` to customize your garden's appearance.
+## 本地开发
 
-### How to Customize
+需要 Node.js 22.x。
 
-Add your overrides to `custom-style.scss`:
-
-```scss
-body {
-    --dg-content-max-width: 800px;
-    --dg-content-font-size: 16px;
-    --dg-sidebar-max-width: 400px;
-}
+```sh
+npm install
+npm run dev     # 本地预览（Eleventy + Sass 监听）
+npm run build   # 构建静态站点到 dist/
+npm test        # 运行测试
 ```
 
-### Responsive Layout Notes
+站点名称、主题、功能开关（搜索、文件树、关系图、反向链接等）通过 `.env` 配置，可参考 `.env.example`。`.env` 不要提交到仓库。
 
-- Content will never overlap the filetree, regardless of `--dg-content-max-width` value
-- The right sidebar (TOC/graph/backlinks) automatically hides when there isn't enough viewport space
-- To make the sidebar appear at smaller viewports, reduce `--dg-sidebar-max-width`
+## 模板说明
 
-### Available Variables
+本仓库基于 [Digital Garden 模板](https://github.com/oleeskild/digitalgarden)，模板文档见 [docs.forestry.md](https://docs.forestry.md/)。外观可通过 `src/site/styles/custom-style.scss` 中的 CSS 变量定制；插件位于 `src/plugins/`。
 
-#### Color Variables
-You can override the base Obsidian theme color variables directly:
+## 许可
 
-| Variable | Description |
-|----------|-------------|
-| `--text-normal` | Normal text color |
-| `--text-muted` | Muted/secondary text |
-| `--text-faint` | Faint text |
-| `--text-accent` | Accent color |
-| `--text-accent-hover` | Accent hover color |
-| `--link-color` | Link color |
-| `--link-color-hover` | Link color hover |
-| `--link-unresolved-color` | Link color unresolved |
-| `--link-unresolved-opacity` | Link color unresolved opacity |
-| `--background-primary` | Primary background |
-| `--background-primary-alt` | Alt primary background |
-| `--background-secondary` | Secondary background |
-| `--background-secondary-alt` | Alt secondary background |
-| `--interactive-normal` | Interactive element color |
-| `--interactive-hover` | Interactive hover color |
-| `--interactive-accent` | Interactive accent |
-| `--interactive-accent-hover` | Interactive accent hover |
-
-#### Layout Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-content-max-width` | `700px` | Maximum width of content area |
-| `--dg-content-margin-top` | `90px` | Top margin for content |
-| `--dg-content-margin-top-mobile` | `75px` | Top margin on mobile |
-| `--dg-content-font-size` | `18px` | Base font size for content |
-| `--dg-content-line-height` | `1.5` | Line height for content |
-
-#### Sidebar (Right) Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-sidebar-top` | `75px` | Sidebar top offset |
-| `--dg-sidebar-gap` | `80px` | Gap between content and sidebar |
-| `--dg-sidebar-min-width` | `25px` | Minimum sidebar width |
-| `--dg-sidebar-max-width` | `350px` | Maximum sidebar width |
-| `--dg-sidebar-container-padding` | `20px` | Sidebar container padding |
-| `--dg-sidebar-container-height` | `87%` | Sidebar container height |
-
-#### Graph Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-graph-width` | `250px` | Local graph width |
-| `--dg-graph-height` | `250px` | Local graph height |
-| `--dg-graph-border-radius` | `10px` | Graph border radius |
-| `--dg-graph-margin-bottom` | `20px` | Graph bottom margin |
-| `--dg-graph-fullscreen-width` | `90vw` | Expanded/global graph width |
-| `--dg-graph-fullscreen-height` | `85vh` | Expanded/global graph height |
-| `--dg-graph-node-color` | `var(--text-accent)` | Active/current node color |
-| `--dg-graph-node-color-muted` | `var(--text-faint)` | Neighbor node color |
-| `--dg-graph-label-color` | `var(--text-normal)` | Node label text color |
-| `--dg-graph-bg` | `var(--background-primary)` | Graph background color |
-| `--dg-graph-border-color` | `var(--background-secondary)` | Graph border color |
-
-#### Filetree (Left Sidebar) Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-filetree-width` | `250px` | Filetree sidebar width |
-| `--dg-filetree-min-width` | `250px` | Minimum filetree width |
-| `--dg-filetree-padding` | `10px 20px` | Filetree padding |
-| `--dg-filetree-gap` | `80px` | Gap from content |
-| `--dg-filetree-title-size` | `32px` | Filetree title font size |
-
-#### TOC (Table of Contents) Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-toc-padding` | `5px` | TOC container padding |
-| `--dg-toc-font-size` | `0.9rem` | TOC font size |
-| `--dg-toc-max-height` | `220px` | TOC max height |
-| `--dg-toc-title-size` | `1.2rem` | TOC title font size |
-| `--dg-toc-item-padding` | `2px 0 2px 8px` | TOC item padding |
-| `--dg-toc-indent` | `1em` | TOC nested list indent |
-
-#### Backlinks Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-backlinks-margin-top` | `10px` | Backlinks section top margin |
-| `--dg-backlinks-max-height` | `250px` | Backlinks list max height |
-| `--dg-backlinks-title-size` | `0.9rem` | Backlinks title font size |
-| `--dg-backlinks-card-size` | `0.85rem` | Backlink card font size |
-| `--dg-backlinks-card-padding` | `6px 0` | Backlink card padding |
-| `--dg-backlinks-icon-size` | `14px` | Backlink icon size |
-
-#### Search Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-search-box-width` | `900px` | Search box width |
-| `--dg-search-box-max-width` | `80%` | Search box max width |
-| `--dg-search-box-radius` | `15px` | Search box border radius |
-| `--dg-search-box-padding` | `10px` | Search box padding |
-| `--dg-search-input-size` | `2rem` | Search input font size |
-| `--dg-search-input-padding` | `10px` | Search input padding |
-| `--dg-search-input-radius` | `5px` | Search input border radius |
-| `--dg-search-results-max-height` | `50vh` | Search results max height |
-| `--dg-search-result-size` | `1.2rem` | Search result font size |
-| `--dg-search-result-radius` | `10px` | Search result border radius |
-| `--dg-search-link-size` | `1.4rem` | Search link font size |
-
-#### Search Button Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-search-btn-radius` | `8px` | Search button border radius |
-| `--dg-search-btn-height` | `32px` | Search button height |
-| `--dg-search-btn-padding` | `0 10px` | Search button padding |
-| `--dg-search-btn-gap` | `8px` | Search button icon/text gap |
-| `--dg-search-btn-font-size` | `0.85rem` | Search button font size |
-| `--dg-search-btn-icon-size` | `14px` | Search button icon size |
-
-#### Navbar Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-navbar-title-size-mobile` | `18px` | Navbar title size on mobile |
-| `--dg-navbar-search-margin` | `20px` | Navbar search button margin |
-| `--dg-navbar-search-min-width` | `36px` | Navbar search min width |
-| `--dg-logo-height` | `40px` | Site logo height on desktop |
-| `--dg-logo-height-mobile` | `32px` | Site logo height on mobile |
-| `--dg-logo-margin` | `10px 15px` | Site logo margin |
-| `--dg-filetree-logo-height` | `70px` | Site logo height in filetree sidebar |
-
-#### Note Link / Filetree Item Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-notelink-padding` | `4px 8px 4px 12px` | Note link padding |
-| `--dg-notelink-size` | `0.85rem` | Note link font size |
-| `--dg-notelink-border-width` | `2px` | Note link left border width |
-| `--dg-notelink-hover-bg` | `rgba(255, 255, 255, 0.05)` | Note link hover background |
-| `--dg-folder-margin` | `4px 0 4px 2px` | Folder name margin |
-| `--dg-folder-icon-size` | `14px` | Folder icon size |
-| `--dg-inner-folder-padding` | `3px 0 3px 0` | Inner folder padding |
-| `--dg-inner-folder-margin` | `12px` | Inner folder left margin |
-| `--dg-filelist-margin` | `8px` | File list left margin |
-
-#### Graph Controls Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-graph-ctrl-padding` | `6px 10px` | Graph controls padding |
-| `--dg-graph-ctrl-radius` | `6px` | Graph controls border radius |
-| `--dg-graph-ctrl-margin` | `10px` | Graph controls margin |
-| `--dg-graph-ctrl-size` | `0.7rem` | Graph controls font size |
-| `--dg-graph-ctrl-icon-size` | `14px` | Graph control icon size |
-| `--dg-graph-ctrl-gap` | `10px` | Graph controls gap |
-
-#### Timestamps Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-timestamps-size` | `0.8em` | Timestamps font size |
-| `--dg-timestamps-gap` | `10px` | Timestamps gap |
-| `--dg-timestamps-margin-top` | `20px` | Timestamps top margin |
-
-#### Misc Component Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `--dg-overlay-bg` | `rgba(0, 0, 0, 0.5)` | Overlay background color |
-| `--dg-mermaid-radius` | `25px` | Mermaid diagram border radius |
-| `--dg-mermaid-padding` | `10px` | Mermaid diagram padding |
-| `--dg-transclusion-padding` | `8px` | Transclusion container padding |
-| `--dg-external-link-icon-size` | `13px` | External link icon size |
-| `--dg-external-link-padding` | `16px` | External link right padding |
+站点代码遵循仓库内的 [LICENSE](LICENSE)；笔记内容为个人学习整理，仅供学习交流。
